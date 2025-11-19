@@ -1,4 +1,4 @@
-from flask import Flask, request
+from flask import Flask, request, redirect
 from controllers import usuario_controller, cliente_controller, producto_controller, venta_controller
 from database import db
 
@@ -22,9 +22,10 @@ def inject_active_path():
 
 @app.route("/")
 def home():
-    return"<h1>Aplicacion ventas</h1>"
+    return redirect('usuarios/')
+
+with app.app_context():
+    db.create_all()
 
 if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()
     app.run(debug=True)
